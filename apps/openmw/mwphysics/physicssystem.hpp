@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cstdint>
 #include <functional>
 #include <map>
 #include <memory>
@@ -14,6 +15,7 @@
 #include <osg/BoundingBox>
 #include <osg/Quat>
 
+#include <components/eldencombat/landingmovement.hpp>
 #include <components/misc/framestats.hpp>
 #include <components/vfs/pathutil.hpp>
 
@@ -73,9 +75,12 @@ namespace MWPhysics
 
     struct ActorFrameData
     {
-        ActorFrameData(Actor& actor, bool inert, bool waterCollision, float slowFall, float waterlevel, bool isPlayer);
+        ActorFrameData(Actor& actor, bool inert, bool waterCollision, float slowFall, float waterlevel, bool isPlayer,
+            bool preserveLandingMomentum);
         osg::Vec3f mPosition;
         osg::Vec3f mInertia;
+        EldenCombat::LandingMovement mLandingMovement;
+        std::uint64_t mLandingMovementGeneration = 0;
         const btCollisionObject* mStandingOn;
         bool mIsOnGround;
         bool mIsOnSlope;
@@ -92,11 +97,12 @@ namespace MWPhysics
         float mOldHeight;
         unsigned int mStuckFrames;
         const bool mFlying;
-        const bool mWasOnGround;
+        bool mWasOnGround;
         const bool mIsAquatic;
         const bool mWaterCollision;
         const bool mSkipCollisionDetection;
         const bool mIsPlayer;
+        const bool mPreserveLandingMomentum;
     };
 
     struct ProjectileFrameData
