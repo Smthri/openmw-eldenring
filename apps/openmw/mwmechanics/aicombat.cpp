@@ -267,7 +267,11 @@ namespace MWMechanics
 
             if (!storage.updateEldenAttack(actor, target, characterController, isRangedCombat, duration))
             {
-                if (useEldenCombat(actor) && !storage.mAttack && storage.mCurrentAction)
+                const bool eldenCombat = useEldenCombat(actor);
+                if (!eldenCombat && storage.mRotateMove)
+                    return false;
+
+                if (eldenCombat && !storage.mAttack && storage.mCurrentAction)
                 {
                     // Native spells and ranged weapons also need to start
                     // while tracking a moving target. Aim only gates a new
@@ -280,7 +284,7 @@ namespace MWMechanics
                     storage.startAttackIfReady(actor, characterController, storage.mCurrentAction->getWeapon(),
                         isRangedCombat, duration, facing);
                 }
-                else if (useEldenCombat(actor) || !storage.mRotateMove)
+                else
                     storage.updateAttack(actor, characterController);
             }
         }
@@ -924,8 +928,8 @@ namespace MWMechanics
             towardActor.z() = 0.f;
             towardActor.normalize();
             const float yaw = target.getRefData().getPosition().rot[2];
-            const bool facing = (osg::Vec3f(std::sin(yaw), std::cos(yaw), 0.f) * towardActor) > 0.5f;
-            for (std::size_t hit = 0; facing && hit < opponent.definition().mHitCount; ++hit)
+            const bool opponentFacing = (osg::Vec3f(std::sin(yaw), std::cos(yaw), 0.f) * towardActor) > 0.5f;
+            for (std::size_t hit = 0; opponentFacing && hit < opponent.definition().mHitCount; ++hit)
             {
                 const auto& window = opponent.definition().mHits[hit];
                 const float untilHit = (window.mFrom - opponent.frame()) / EldenCombat::AnimationFps;

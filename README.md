@@ -2,7 +2,8 @@
 
 This fork adapts the combat state machine from
 [ELDEN-RING-Combat-Rewrite](https://github.com/Funny-Bones/ELDEN-RING-Combat-Rewrite)
-to [OpenMW](https://github.com/OpenMW/openmw). It adds buffered melee combos,
+to [OpenMW 0.52.0](https://github.com/OpenMW/openmw/releases/tag/openmw-0.52.0).
+It adds buffered melee combos,
 charged attacks, dodging, guarding, lock-on, two-handed and off-hand combat,
 animation retargeting, and optional regional and boss music. Morrowind still
 provides the world, equipment, damage, spells, and game rules.
@@ -41,9 +42,9 @@ You need **64-bit Windows 10 (1903 or newer) or Windows 11**, your own installed
 with the `py` launcher. Internet access is needed once to install two Python
 packages. Visual Studio, CMake, Git and Rust are not needed to install the release.
 
-1. Download the **[Windows x64 ZIP](https://github.com/Smthri/openmw-eldenring/releases/download/windows-x64-2026.10.20/OpenMW-EldenCombat-Windows-x64.zip)**
-   and its **[SHA-256 checksum](https://github.com/Smthri/openmw-eldenring/releases/download/windows-x64-2026.10.20/OpenMW-EldenCombat-Windows-x64.zip.sha256)**
-   from the [2026-10-20 release](https://github.com/Smthri/openmw-eldenring/releases/tag/windows-x64-2026.10.20).
+1. Download the **[Windows x64 ZIP](https://github.com/Smthri/openmw-eldenring/releases/latest/download/OpenMW-EldenCombat-Windows-x64.zip)**
+   and its **[SHA-256 checksum](https://github.com/Smthri/openmw-eldenring/releases/latest/download/OpenMW-EldenCombat-Windows-x64.zip.sha256)**
+   from the [latest release](https://github.com/Smthri/openmw-eldenring/releases/latest).
    GitHub's **Source code** downloads are not compiled applications.
 2. Right-click the ZIP, choose **Extract All**, and extract into a new writable
    folder, such as `Games\OpenMW-EldenCombat`. Keep all files together.
@@ -64,9 +65,7 @@ timing table is compiled into the shared binary.
 For checksum verification, command-line setup, updates and building from source,
 see the [installation details](docs/eldenring-installation.md).
 
-The release was verified with a fresh native Windows installation, local asset
-import, launcher and game startup, relocation, and live player/NPC combat.
-The [matching source archive](https://github.com/Smthri/openmw-eldenring/releases/download/windows-x64-2026.10.20/OpenMW-EldenCombat-Source.zip)
+The [matching source archive](https://github.com/Smthri/openmw-eldenring/releases/latest/download/OpenMW-EldenCombat-Source.zip)
 is included with the release.
 
 ## Compile from source
@@ -84,7 +83,7 @@ For 64-bit Windows. Linux/WSL instructions are [here](docs/eldenring-installatio
 Open a new PowerShell window in a folder where you want to keep the project:
 
 ```powershell
-git clone --branch elden-combat https://github.com/Smthri/openmw-eldenring.git
+git clone --branch master https://github.com/Smthri/openmw-eldenring.git
 cd openmw-eldenring
 ```
 
@@ -212,17 +211,11 @@ git diff --cached
 python3 CI/eldenring-audit-source.py
 ```
 
-After committing, run `python3 CI/eldenring-audit-source.py --base f5e0fbe9fc --revision HEAD`
-to check every added or changed file version since the fork's upstream base,
+After committing, run `python3 CI/eldenring-audit-source.py --revision HEAD`
+to check every added or changed file version since the OpenMW 0.52.0 release,
 including files removed in later commits.
 
 The audit is an additional check, not a substitute for reviewing new files.
-After committing reviewed source on `elden-combat`, maintainers can run
-`python3 scripts/publish_eldenring_fork.py` with an authenticated GitHub CLI and
-Git SSH access. It audits every new commit, creates/verifies a public fork of
-OpenMW under the authenticated account, pushes only this branch without force,
-and makes it the fork's default branch.
-
 Never upload your game installations, extraction directories, configured runtime
 packages, or their backups. Only the clean shareable release and its corresponding
 source archive may be distributed. The included ww2ogg codebook is licensed reusable

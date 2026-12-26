@@ -35,7 +35,8 @@ redirection. For a new installation with separate saves, add `-PortableSaves`
 to setup. For a Russian Morrowind installation use `-GameEncoding win1251`.
 Rerunning setup preserves an existing configured profile.
 
-To update, extract the new ZIP into a new folder, copy your `elden-profile`
+Before updating, back up your saves. Older builds may be unable to load saves
+written by OpenMW 0.52.0. Extract the new ZIP into a new folder, copy your `elden-profile`
 from the old installation, and run `Import-EldenRing.cmd` again. Keep the old
 folder until the new installation works. On another computer, create a new
 profile so it selects that computer's Morrowind path.
@@ -46,7 +47,7 @@ Source builds require Git, 64-bit Python 3.10+, 7-Zip, Visual Studio 2026 with
 **Desktop development with C++** and a Windows SDK, and CMake 4.2+.
 
 ```powershell
-git clone --branch elden-combat https://github.com/Smthri/openmw-eldenring.git
+git clone --branch master https://github.com/Smthri/openmw-eldenring.git
 cd openmw-eldenring
 powershell -NoProfile -ExecutionPolicy Bypass -File .\CI\eldenring-build-windows.ps1 `
   -MorrowindDirectory 'D:\Games\Morrowind'
@@ -79,7 +80,7 @@ with the release.
 ## Get the source for Linux / WSL
 
 ```sh
-git clone --branch elden-combat https://github.com/Smthri/openmw-eldenring.git
+git clone --branch master https://github.com/Smthri/openmw-eldenring.git
 cd openmw-eldenring
 ```
 

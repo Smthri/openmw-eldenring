@@ -3,8 +3,8 @@
 
 With no arguments, inspect the staged changes against HEAD, not working files.
 Use --base <upstream-commit> --revision HEAD to inspect every changed blob in
-every intervening commit, including files subsequently deleted. The original
-OpenMW checkout is the default publication baseline. No working files, index
+every intervening commit, including files subsequently deleted. The OpenMW
+0.52.0 release is the default publication baseline. No working files, index
 entries, Git configuration, or commits are modified.
 
 This is a conservative publication guard, not a license or provenance oracle.
@@ -27,7 +27,7 @@ import tempfile
 import unittest
 
 
-UPSTREAM_BASE = "8287d441aced614dcb0e6463c488fc399a66f149"
+UPSTREAM_BASE = "6624b6b9355a58d3f6f79a629c9694d904dc1b3c"
 MAX_TEXT_BYTES = 512 * 1024
 CODEBOOK_PATH = "scripts/eldenring_music/ww2ogg/packed_codebooks_aoTuV_603.bin"
 CODEBOOK_SHA256 = "00a93eab267d281401b1efd54e888a2e183299b9e6c446c48d09f701a89d9d27"
